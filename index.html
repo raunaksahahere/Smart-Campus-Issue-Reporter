@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Campus Issue Reporter</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY"></script>
+</head>
+
+<!-- Login Modal -->
+<div class="login-modal" id="loginModal">
+  <div class="login-card">
+    <h2>Welcome Back 👋</h2>
+    <p>Login to report or track campus issues</p>
+
+    <input type="email" id="loginEmail" placeholder="College Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button class="login-main-btn">Login</button>
+
+    <div class="divider">or</div>
+
+    <button class="google-btn">Continue with Google</button>
+
+    <span class="close-btn" onclick="closeLogin()">✕</span>
+  </div>
+</div>
+
+<body>
+
+<nav class="navbar">
+  <h2>🏫 Smart Campus</h2>
+  <button class="login-btn" onclick="openLogin()">Login</button>
+</nav>
+
+<section class="hero">
+  <h1>Report Campus Issues Instantly</h1>
+  <p>AI-powered campus maintenance system</p>
+</section>
+
+<section class="form-section">
+  <h2>📢 Report an Issue</h2>
+
+  <form class="issue-form" id="issueForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="College Email" required>
+
+    <select id="category" required>
+      <option value="">Select Category</option>
+      <option>Electrical</option>
+      <option>Water</option>
+      <option>Cleanliness</option>
+      <option>Furniture</option>
+    </select>
+
+    <textarea id="description" placeholder="Describe the issue..." required></textarea>
+
+    <input type="file" id="image" accept="image/*">
+
+    <div id="map"></div>
+    <input type="hidden" id="lat">
+    <input type="hidden" id="lng">
+
+    <button type="submit">Submit Issue</button>
+  </form>
+</section>
+
+<section class="issues-section">
+  <h2>🛠️ Reported Issues</h2>
+  <div id="issuesList"></div>
+</section>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
